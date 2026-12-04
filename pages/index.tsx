@@ -71,6 +71,13 @@ export default function Home() {
                                 target="_blank"
                                 title="Jetwriter AI">
                                 <LinkStyle>Jetwriter AI</LinkStyle>
+                            </a>{' '}
+                            and{' '}
+                            <a
+                                href="https://flatinbox.com"
+                                target="_blank"
+                                title="FlatInbox: business email on your own domain">
+                                <LinkStyle>FlatInbox</LinkStyle>
                             </a>
                             , among other passion projects. Since 2015, I have been working in the software industry,
                             building end-to-end products and leading teams. And trust me, I've debugged more code than
@@ -111,6 +118,23 @@ export default function Home() {
                                 <h2 id="projects">Startups & Projects</h2>
                             </a>
                             <div className="not-prose space-y-6">
+                                {/* FlatInbox */}
+                                <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+                                    <div className="mb-3">
+                                        <a
+                                            href="https://flatinbox.com"
+                                            target={'_blank'}
+                                            title="FlatInbox: business email on your own domain"
+                                            className="text-xl font-semibold text-slate-900 transition-colors hover:text-orange-500">
+                                            FlatInbox
+                                        </a>
+                                    </div>
+                                    <p className="leading-relaxed text-slate-600">
+                                        Every address your business needs on your own domain, in one inbox your team
+                                        shares. Free for your whole team: 500 emails sent and 5,000 received a month.
+                                    </p>
+                                </div>
+
                                 {/* Jetwriter AI */}
                                 <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
                                     <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-4">
