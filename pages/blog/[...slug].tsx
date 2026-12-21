@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'next';
 import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { BannerChromeExtension } from '../../components/banner';
+import { BannerFlatInbox } from '../../components/banner';
 import Header from '../../components/Header';
 import { Container, LayoutType } from '../../components/layout';
 import MDXComponents from '../../components/mdxComponents';
@@ -72,7 +72,7 @@ export default function Post(props: Post) {
             />
 
             <Container layout={LayoutType.Blog}>
-                <BannerChromeExtension />
+                <BannerFlatInbox />
                 <Navbar link={Links.Blog} />
                 <main className="prose mx-auto max-w-(--breakpoint-md)">
                     <article className={`${post.code_block} ${md.css}`}>

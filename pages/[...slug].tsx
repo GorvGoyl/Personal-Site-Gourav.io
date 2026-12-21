@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { getMDXComponent } from 'mdx-bundler/client';
 import type { GetStaticPaths } from 'next';
 import { useEffect, useMemo } from 'react';
-import { BannerChromeExtension } from '../components/banner';
+import { BannerFlatInbox } from '../components/banner';
 import Header from '../components/Header';
 import { Container, LayoutType } from '../components/layout';
 import MDXComponents from '../components/mdxComponents';
@@ -39,7 +39,7 @@ export default function Project(props: { matter: FrontmatterProject; source: str
             />
 
             <Container layout={LayoutType.Blog}>
-                <BannerChromeExtension />
+                <BannerFlatInbox />
                 <Navbar link={Links.Blog} />
                 <main className="prose mx-auto max-w-(--breakpoint-md)">
                     <article className={`${project.css} ${md.css}`}>

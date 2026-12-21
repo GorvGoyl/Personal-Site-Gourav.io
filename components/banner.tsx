@@ -50,30 +50,32 @@ export function Banner() {
     );
 }
 
-export function BannerChromeExtension() {
+export function BannerFlatInbox() {
     const [isVisible, setVisibility] = useState(true);
     const pathName = usePath().slice(1); // replace first "/"
 
     const handleClick = () => {
-        setVisibility((x) => {
-            return false;
-        });
+        setVisibility(false);
     };
 
-    return isVisible ? (
+    if (!isVisible) {
+        return null;
+    }
+
+    return (
         <div className="bg-linear-to-r/srgb -mx-5 -mt-2 flex justify-between rounded-none from-gray-700 to-gray-900 px-4 py-4 text-base text-gray-100 md:mx-0 md:rounded-b-sm">
             <div className="flex w-full justify-between">
                 <div className="">
-                    <p>Let AI write emails and messages for you 🔥</p>
+                    <p>Free business email on your own domain</p>
                 </div>
                 <div className="ml-4 text-center text-sm">
                     <a
-                        href={`https://jetwriter.ai?ref=${pathName}`}
+                        href={`https://flatinbox.com?ref=${pathName}`}
                         target="_blank"
                         className={
                             'inline-block cursor-pointer rounded-full border border-gray-400 px-3 py-2 text-sm leading-none whitespace-nowrap text-gray-200 hover:border-transparent hover:bg-white hover:text-black hover:no-underline focus:outline-hidden'
                         }>
-                        Try for Free
+                        Try FlatInbox
                     </a>
                 </div>
             </div>
@@ -96,7 +98,5 @@ export function BannerChromeExtension() {
                 </button>
             </div>
         </div>
-    ) : (
-        <></>
     );
 }
