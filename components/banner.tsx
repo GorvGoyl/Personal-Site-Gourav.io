@@ -12,7 +12,7 @@ export function Banner() {
     };
 
     return isVisible ? (
-        <div className="-mx-5 -mt-2 flex justify-between rounded-none bg-linear-to-r/srgb from-gray-700 to-gray-900 px-4 py-4 text-base text-gray-100 md:mx-0 md:rounded-b-sm">
+        <div className="bg-linear-to-r/srgb -mx-5 -mt-2 flex justify-between rounded-none from-gray-700 to-gray-900 px-4 py-4 text-base text-gray-100 md:mx-0 md:rounded-b-sm">
             <div className="flex w-full justify-between">
                 <div className="">
                     <p>🎉 Notion ⇋ Google Calendar 2-way Sync</p>
@@ -61,7 +61,7 @@ export function BannerChromeExtension() {
     };
 
     return isVisible ? (
-        <div className="-mx-5 -mt-2 flex justify-between rounded-none bg-linear-to-r/srgb from-gray-700 to-gray-900 px-4 py-4 text-base text-gray-100 md:mx-0 md:rounded-b-sm">
+        <div className="bg-linear-to-r/srgb -mx-5 -mt-2 flex justify-between rounded-none from-gray-700 to-gray-900 px-4 py-4 text-base text-gray-100 md:mx-0 md:rounded-b-sm">
             <div className="flex w-full justify-between">
                 <div className="">
                     <p>Let AI write emails and messages for you 🔥</p>

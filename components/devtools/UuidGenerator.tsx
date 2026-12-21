@@ -39,7 +39,7 @@ export function UuidGenerator() {
                         <div className="space-y-2">
                             <p className="font-medium">UUID v4 (Random)</p>
                             <div className="flex items-center gap-2">
-                                <code className="flex-1 select-all rounded-md bg-neutral-100 p-2">{uuids.v4}</code>
+                                <code className="flex-1 rounded-md bg-neutral-100 p-2 select-all">{uuids.v4}</code>
                                 <Button
                                     onClick={() => {
                                         copyToClipboard(uuids.v4).catch(() => {
@@ -54,7 +54,7 @@ export function UuidGenerator() {
                         <div className="space-y-2">
                             <p className="font-medium">UUID v7 (Time-based)</p>
                             <div className="flex items-center gap-2">
-                                <code className="flex-1 select-all rounded-md bg-neutral-100 p-2">{uuids.v7}</code>
+                                <code className="flex-1 rounded-md bg-neutral-100 p-2 select-all">{uuids.v7}</code>
                                 <Button
                                     onClick={() => {
                                         copyToClipboard(uuids.v7).catch(() => {

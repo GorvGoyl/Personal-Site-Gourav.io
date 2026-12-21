@@ -1,9 +1,9 @@
-import { randomUUID } from 'crypto';
-import fs from 'fs';
-import http from 'http';
-import https from 'https';
-import path from 'path';
-import { pipeline } from 'stream/promises';
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { retryWithExponentialBackoff } from './utils';
 
 const maxAttempts = 3;

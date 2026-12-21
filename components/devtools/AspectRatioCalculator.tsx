@@ -9,7 +9,7 @@ export function AspectRatioCalculator() {
 
     const calculateAspectRatio = (input: string) => {
         const [first, second] = input.split(/x|X/).map(Number);
-        if (!isNaN(first) && !isNaN(second) && first > 0 && second > 0) {
+        if (!Number.isNaN(first) && !Number.isNaN(second) && first > 0 && second > 0) {
             const gcd = (a: number, b: number): number => {
                 return b === 0 ? a : gcd(b, a % b);
             };

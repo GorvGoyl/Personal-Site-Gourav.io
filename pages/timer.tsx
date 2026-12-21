@@ -66,6 +66,23 @@ export default function TimerPage() {
 
     // Keep screen on while the page is open
     useEffect(() => {
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator) {
+                    wakeLockRef.current = await navigator.wakeLock.request('screen');
+                }
+            } catch {
+                // Wake Lock not supported or failed
+            }
+        }
+
+        function releaseWakeLock() {
+            if (wakeLockRef.current) {
+                wakeLockRef.current.release();
+                wakeLockRef.current = null;
+            }
+        }
+
         requestWakeLock();
 
         function handleVisibilityChange() {
@@ -80,23 +97,6 @@ export default function TimerPage() {
             releaseWakeLock();
         };
     }, []);
-
-    async function requestWakeLock() {
-        try {
-            if ('wakeLock' in navigator) {
-                wakeLockRef.current = await navigator.wakeLock.request('screen');
-            }
-        } catch {
-            // Wake Lock not supported or failed
-        }
-    }
-
-    function releaseWakeLock() {
-        if (wakeLockRef.current) {
-            wakeLockRef.current.release();
-            wakeLockRef.current = null;
-        }
-    }
 
     // Cleanup interval on unmount
     useEffect(() => {
@@ -245,9 +245,13 @@ export default function TimerPage() {
                         isIdle={isIdle}
                         isEditing={isEditing}
                         reminderOffsetSeconds={reminderOffsetSeconds}
-                        onStartEditing={() => setIsEditing(true)}
+                        onStartEditing={() => {
+                            return setIsEditing(true);
+                        }}
                         onSaveEdit={handleSaveEdit}
-                        onCancelEdit={() => setIsEditing(false)}
+                        onCancelEdit={() => {
+                            return setIsEditing(false);
+                        }}
                     />
 
                     <TimerControls
@@ -267,7 +271,9 @@ export default function TimerPage() {
                                     type="checkbox"
                                     title="Enable reminder"
                                     checked={reminderOffsetSeconds !== null}
-                                    onChange={(e) => handleReminderToggle(e.target.checked)}
+                                    onChange={(e) => {
+                                        return handleReminderToggle(e.target.checked);
+                                    }}
                                     className="h-4 w-4 accent-blue-600"
                                 />
                                 Remind
@@ -282,7 +288,9 @@ export default function TimerPage() {
                                         min={0}
                                         max={totalSeconds}
                                         value={reminderInput}
-                                        onChange={(e) => setReminderInput(e.target.value)}
+                                        onChange={(e) => {
+                                            return setReminderInput(e.target.value);
+                                        }}
                                         onBlur={handleReminderBlur}
                                         className="w-16 rounded-md border border-slate-300 px-2 py-1 text-center focus:border-blue-500 focus:outline-hidden"
                                     />

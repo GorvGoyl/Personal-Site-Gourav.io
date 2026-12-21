@@ -1,0 +1,85 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+    "files": {
+        // .claude/ holds Claude Code session worktrees: full copies of this repo
+        "includes": ["**", "!.claude", "!public", "!content", "!docs", "!.superpowers", "!next-env.d.ts"]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120,
+        "lineEnding": "lf",
+        "bracketSameLine": true,
+        "attributePosition": "multiline"
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "double",
+            "trailingCommas": "all",
+            "semicolons": "always",
+            "arrowParentheses": "always"
+        }
+    },
+    "css": {
+        "parser": { "tailwindDirectives": true, "cssModules": true },
+        "formatter": { "quoteStyle": "single" }
+    },
+    // prose is rendered as MDX: a formatter must not touch it
+    "markdown": { "formatter": { "enabled": false } },
+    "tailwind": { "stylesheet": "./styles/tailwind.css" },
+    "assist": {
+        "actions": { "source": { "organizeImports": "on" } }
+    },
+    "linter": {
+        "domains": { "react": "recommended", "next": "recommended" },
+        "rules": {
+            "preset": "recommended",
+            "style": {
+                "noNestedTernary": "error",
+                "useConsistentArrowReturn": { "level": "warn", "options": { "style": "always" } },
+                "useBlockStatements": "error",
+                "noUselessElse": "warn",
+                // CSS: reordering selectors to satisfy it could change how pages look
+                "noDescendingSpecificity": "off"
+            },
+            "a11y": {
+                "noAutofocus": "off",
+                // the inline SVGs are icons next to text that already says what they mean
+                "noSvgWithoutTitle": "off",
+                "useKeyWithClickEvents": "warn",
+                "noStaticElementInteractions": "warn",
+                "useSemanticElements": "warn",
+                "useValidAnchor": "warn"
+            },
+            "correctness": {
+                // kept off as under ESLint: commented-out features keep their helpers around
+                "noUnusedVariables": "off",
+                "noUnusedFunctionParameters": "off"
+            },
+            "security": {
+                // links open in a new tab on purpose; modern browsers imply rel="noopener"
+                "noBlankTarget": "off"
+            },
+            "performance": {
+                // images are plain <img>: next/image would change how posts load
+                "noImgElement": "off"
+            },
+            "complexity": {
+                // prose and code-block styles override third-party CSS on purpose
+                "noImportantStyles": "off"
+            },
+            "suspicious": {
+                "noArrayIndexKey": "warn"
+            },
+            "nursery": {
+                "useReactFunctionComponentDefinition": {
+                    "level": "error",
+                    "options": { "namedComponents": "functionDeclaration" }
+                },
+                "useTailwindSortedClasses": "warn"
+            }
+        }
+    }
+}

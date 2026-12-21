@@ -52,7 +52,10 @@ export default function WerewolfMovedPage() {
                     href={NEW_HOME}
                 />
             </Head>
-            <script dangerouslySetInnerHTML={{ __html: HAND_OFF_SCRIPT }} />
+            <script
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: HAND_OFF_SCRIPT is a constant defined in this file
+                dangerouslySetInnerHTML={{ __html: HAND_OFF_SCRIPT }}
+            />
             <main className="flex min-h-screen items-center justify-center bg-[#070816] px-6 text-center text-slate-200">
                 <p>
                     Werewolf GM has moved to{' '}

@@ -31,13 +31,13 @@ export default function Blog(props: { allPosts: FrontmatterBlogpost[] }) {
                         {props.allPosts.map((post) => {
                             return (
                                 <div
-                                    className="flex flex-col space-x-0 space-y-2 md:flex-row md:justify-between md:space-x-2 md:space-y-0"
+                                    className="flex flex-col space-y-2 space-x-0 md:flex-row md:justify-between md:space-y-0 md:space-x-2"
                                     key={post.slug}>
                                     <div>
                                         <article>
                                             <Link
                                                 href={`${RELATIVE_PATH}${post.slug}`}
-                                                className="hover:orange-underline no-underline">
+                                                className="no-underline hover:orange-underline">
                                                 <h5 className="my-0 leading-normal">{post.title}</h5>
                                             </Link>
                                         </article>
@@ -45,7 +45,7 @@ export default function Blog(props: { allPosts: FrontmatterBlogpost[] }) {
                                     <div className="flex items-center justify-end space-x-2 text-xs font-medium text-gray-500">
                                         <div
                                             className="flex items-center"
-                                            title={`${post.date ? 'Published date: ' + post.date : ''}`}>
+                                            title={`${post.date ? `Published date: ${post.date}` : ''}`}>
                                             <Icon
                                                 type="calendar"
                                                 size="11"

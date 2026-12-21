@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../Button';
-import { Popup } from '../Popup';
 import { ArrowNorthEastIcon } from '../icons/ArrowNorthEastIcon';
+import { Popup } from '../Popup';
 
 export function Bookmarks() {
     const [isOpen, setIsOpen] = useState(false);

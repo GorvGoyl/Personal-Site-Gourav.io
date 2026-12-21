@@ -1,5 +1,5 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
+// biome-ignore-all lint/a11y/noStaticElementInteractions: clicking the backdrop closes the popup; Escape closes it from the keyboard
+// biome-ignore-all lint/a11y/useKeyWithClickEvents: clicking the backdrop closes the popup; Escape closes it from the keyboard
 import { useEffect } from 'react';
 
 type PopupProps = {

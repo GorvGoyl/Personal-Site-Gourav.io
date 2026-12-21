@@ -303,14 +303,12 @@ export function ShareComponent() {
     return (
         <div className="relative my-12 flex justify-center">
             <ShareButton position="top">
-                <>
-                    <Icon
-                        type={'share'}
-                        className="mx-auto"
-                        size="26"
-                    />
-                    Share
-                </>
+                <Icon
+                    type={'share'}
+                    className="mx-auto"
+                    size="26"
+                />
+                Share
             </ShareButton>
         </div>
     );
@@ -365,7 +363,7 @@ export function AuthorImg() {
     );
 }
 export function Author(props: { date: string | null; views: string }) {
-    const dateHover = `${props.date ? 'Published date: ' + props.date : ''}`;
+    const dateHover = `${props.date ? `Published date: ${props.date}` : ''}`;
     return (
         <div className="flex items-center justify-between text-base">
             <AuthorImg />
@@ -413,25 +411,25 @@ export function Author(props: { date: string | null; views: string }) {
     );
 }
 
-export function ShareInlineBtn() {
-    function Arrow() {
-        return (
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 text-gray-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}>
-                <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 9l-7 7-7-7"
-                />
-            </svg>
-        );
-    }
+function ShareArrowIcon() {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4 text-gray-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}>
+            <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19 9l-7 7-7-7"
+            />
+        </svg>
+    );
+}
 
+export function ShareInlineBtn() {
     return (
         <div className="relative inline-block">
             <ShareButton position="bottom">
@@ -439,7 +437,7 @@ export function ShareInlineBtn() {
                     title="See options to share"
                     className="flex items-center space-x-1 rounded-sm border border-gray-400 px-1 text-sm hover:bg-gray-100 hover:opacity-80">
                     <div>Share</div>
-                    <Arrow />
+                    <ShareArrowIcon />
                     {/* <Icon type={"share"} className="stroke-current" size="14" /> */}
                 </div>
             </ShareButton>

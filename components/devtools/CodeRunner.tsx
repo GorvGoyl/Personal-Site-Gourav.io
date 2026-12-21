@@ -1,5 +1,5 @@
 import { CodeiumEditor } from '@codeium/react-code-editor/dist/esm';
-import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useMemo, useState } from 'react';
 import { highlight } from 'sugar-high';
 import { convertTypeScriptToJavaScript } from './utils/typescriptToJavascriptConverter';
 
@@ -123,6 +123,7 @@ function CodeOutput({ code }: { code: string }) {
                 <div className={`custom_scrollbar w-full overflow-auto rounded-sm bg-slate-800 p-2 h-[${height}]`}>
                     <code
                         className="codeblocks text-sm"
+                        // biome-ignore lint/security/noDangerouslySetInnerHtml: sugar-high escapes the code it highlights
                         dangerouslySetInnerHTML={{ __html: codeHTML }}
                     />
                 </div>
@@ -152,9 +153,10 @@ const runCode = (
             let outputContent = '';
             const originalConsoleLog = console.log;
             console.log = (...args) => {
-                outputContent += args.join(' ') + '\n';
+                outputContent += `${args.join(' ')}\n`;
                 originalConsoleLog(...args);
             };
+            // biome-ignore lint/security/noGlobalEval: the Code Runner runs the visitor's own code in their own browser
             const result = eval(codeToRun);
             console.log = originalConsoleLog;
             setOutput(outputContent + (result !== undefined ? `${result}` : ''));

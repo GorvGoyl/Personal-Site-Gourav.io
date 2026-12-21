@@ -30,11 +30,11 @@ ex:
 19458 -> 19000
 */
 export function roundUpViewCount(num: string) {
-    if (parseInt(num) < 10) {
-        return parseInt(num);
+    if (parseInt(num, 10) < 10) {
+        return parseInt(num, 10);
     }
-    const precision = Math.pow(10, Math.ceil(num.length / 2));
-    return (Math.floor(parseInt(num) / precision) * precision).toLocaleString();
+    const precision = 10 ** Math.ceil(num.length / 2);
+    return (Math.floor(parseInt(num, 10) / precision) * precision).toLocaleString();
 }
 
 /**
@@ -84,8 +84,8 @@ export async function retryWithExponentialBackoff<T>(
             }
             // Exponential backoff delay
             await new Promise((resolve) => {
-               setTimeout(resolve, delayMs);
-           });
+                setTimeout(resolve, delayMs);
+            });
             delayMs *= 2;
         }
     }

@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
         ],
     },
     pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
-    // eslint-disable-next-line require-await, @typescript-eslint/require-await
     async redirects() {
         return [
             {

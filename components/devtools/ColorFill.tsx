@@ -50,7 +50,7 @@ export function ColorFill() {
             <div
                 className="fixed inset-0 z-50"
                 style={{ backgroundColor: state.color }}>
-                <div className="fixed bottom-6 right-6 flex flex-col gap-4 rounded-lg bg-white p-6 shadow-lg">
+                <div className="fixed right-6 bottom-6 flex flex-col gap-4 rounded-lg bg-white p-6 shadow-lg">
                     <input
                         type="color"
                         value={state.color}

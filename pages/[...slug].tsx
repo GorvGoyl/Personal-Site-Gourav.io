@@ -1,6 +1,6 @@
+import { join } from 'node:path';
 import { getMDXComponent } from 'mdx-bundler/client';
 import type { GetStaticPaths } from 'next';
-import { join } from 'path';
 import { useEffect, useMemo } from 'react';
 import { BannerChromeExtension } from '../components/banner';
 import Header from '../components/Header';

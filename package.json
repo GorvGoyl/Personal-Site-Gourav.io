@@ -24,9 +24,9 @@
         "tsc": "tsc",
         "myip_mac": "echo http://`ipconfig getifaddr en0`:3000",
         "myip_win": "ipconfig /all && echo 'use like http://laptop_IPv4_address:3000'",
-        "lint": "eslint .",
+        "lint": "biome check .",
         "test": "vitest watch",
-        "//lint-fix": "eslint ./components/** ./pages/** -c .eslintrc.json --fix --ext .js,.jsx,.ts,.tsx,.scss,.mdx"
+        "format": "biome check --write ."
     },
     "engines": {
         "node": "24.x"
@@ -53,7 +53,7 @@
         "uuidv7": "^1.2.1"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
+        "@biomejs/biome": "2.6.11",
         "@notionhq/client": "^5.28.0",
         "@tailwindcss/postcss": "^4.3.3",
         "@types/hast": "^3.0.5",
@@ -61,21 +61,12 @@
         "@types/react": "19.3.0",
         "cross-env": "^10.1.0",
         "dotenv": "^18.0.9",
-        "eslint": "^10.13.0",
-        "eslint-config-next": "16.4.3",
-        "eslint-plugin-jsx-a11y": "^6.10.2",
-        "eslint-plugin-promise": "^7.3.0",
-        "eslint-plugin-react-google-translate": "^1.1.0",
-        "eslint-plugin-regexp": "^3.3.1",
         "feed": "^6.0.0",
         "globby": "^16.2.4",
         "postcss": "^8.5.32",
-        "prettier": "^3.9.10",
-        "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.3",
         "tsx": "^4.23.15",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.72.1",
         "vitest": "^5.0.5",
         "zod": "^4.6.7"
     },
@@ -85,9 +76,6 @@
         },
         "peerDependencyRules": {
             "allowedVersions": {
-                "eslint-plugin-import>eslint": "10",
-                "eslint-plugin-jsx-a11y>eslint": "10",
-                "eslint-plugin-react>eslint": "10",
                 "@codeium/react-code-editor>react": "19",
                 "@codeium/react-code-editor>react-dom": "19",
                 "@monaco-editor/react>react": "19",

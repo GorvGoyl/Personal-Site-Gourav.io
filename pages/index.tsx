@@ -1,14 +1,14 @@
+// import author from "@/public/gourav.jpg";
+import Link from 'next/link';
 import { ChromeStars, ChromeUsers } from '../components/badge';
 import Header from '../components/Header';
 import { Container } from '../components/layout';
 import { TwitterIcon } from '../components/tags';
 import { TwitterBtn } from '../components/twitterBtn';
-// import author from "@/public/gourav.jpg";
-import Link from 'next/link';
 
 function LinkStyle({ children }: { children: React.ReactNode }) {
     return (
-        <span className="hover:orange-underline inline-block cursor-pointer whitespace-pre text-left font-normal underline focus:outline-hidden">
+        <span className="inline-block cursor-pointer text-left font-normal whitespace-pre underline hover:orange-underline focus:outline-hidden">
             {children}
         </span>
     );
@@ -365,8 +365,8 @@ export default function Home() {
                                         </Link>
                                     </div>
                                     <p className="leading-relaxed text-slate-600">
-                                        A full-year calendar to jot quick notes on any date. No signup required. Data
-                                        is saved locally in your browser.
+                                        A full-year calendar to jot quick notes on any date. No signup required. Data is
+                                        saved locally in your browser.
                                     </p>
                                 </div>
 

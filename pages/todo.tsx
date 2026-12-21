@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent } from 'react';
+import { type ChangeEvent, type FocusEvent, useEffect, useRef, useState } from 'react';
 import { useDevice } from '../hooks/useDevice';
 
 type TodoItem = {
@@ -155,7 +155,7 @@ export default function TodoApp() {
     function addTodo(sectionId: string) {
         const todoText = newTodoText[sectionId];
 
-        if (!todoText || !todoText.trim()) {
+        if (!todoText?.trim()) {
             return;
         }
 

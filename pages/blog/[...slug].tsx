@@ -1,18 +1,16 @@
-import { Container, LayoutType } from '../../components/layout';
-import MDXComponents from '../../components/mdxComponents';
-import { Links, Navbar } from '../../components/navbar';
-import { ScrollTopBtn } from '../../components/scrollTop';
-
-import { PHASE_PRODUCTION_BUILD } from 'next/constants';
-import { Author, AuthorImg, ShareComponent } from '../../components/tags';
-import post from '../../layouts/css/post.module.css';
-
 import { getMDXComponent } from 'mdx-bundler/client';
 import type { GetStaticPaths } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { BannerChromeExtension } from '../../components/banner';
 import Header from '../../components/Header';
+import { Container, LayoutType } from '../../components/layout';
+import MDXComponents from '../../components/mdxComponents';
+import { Links, Navbar } from '../../components/navbar';
+import { ScrollTopBtn } from '../../components/scrollTop';
+import { Author, AuthorImg, ShareComponent } from '../../components/tags';
+import post from '../../layouts/css/post.module.css';
 import { frontmatterCache } from '../../lib/cache';
 import { initOutlinePosition } from '../../lib/mdx';
 import {
@@ -22,6 +20,7 @@ import {
 } from '../../lib/notionUtils';
 import md from '../../styles/md.module.css';
 import type { FrontmatterBlogpost } from '../../types/types';
+
 const RELATIVE_PATH = '/blog/';
 
 export default function Post(props: Post) {
@@ -46,7 +45,7 @@ export default function Post(props: Post) {
             //     console.error("getSlugViews", e);
             //   });
         }
-    }, [props.frontmatter.slug, slugPath]);
+    }, [props.frontmatter.slug]);
 
     // handle outline (move up on scroll down event)
     useEffect(() => {
@@ -175,48 +174,48 @@ export const getStaticPaths: GetStaticPaths = async () => {
     };
 };
 
-function DiscussArticle(props: { matter: FrontmatterBlogpost }) {
-    function Link(props: { link: string; text: string }) {
-        return (
-            <div className="my-2">
-                💬{' '}
-                <a
-                    target="_blank"
-                    href={props.link}>
-                    {props.text}
-                </a>
-            </div>
-        );
-    }
+function DiscussLink(props: { link: string; text: string }) {
+    return (
+        <div className="my-2">
+            💬{' '}
+            <a
+                target="_blank"
+                href={props.link}>
+                {props.text}
+            </a>
+        </div>
+    );
+}
 
+function DiscussArticle(props: { matter: FrontmatterBlogpost }) {
     return (
         <div className="my-5">
             {props.matter.twitter && (
-                <Link
+                <DiscussLink
                     link={props.matter.twitter}
                     text="Discuss on Twitter"
                 />
             )}
             {props.matter.linkedin && (
-                <Link
+                <DiscussLink
                     link={props.matter.linkedin}
                     text="Discuss on LinkedIn"
                 />
             )}
             {props.matter.hackernews && (
-                <Link
+                <DiscussLink
                     link={props.matter.hackernews}
                     text="Discuss on Hacker News"
                 />
             )}
             {props.matter.reddit && (
-                <Link
+                <DiscussLink
                     link={props.matter.reddit}
                     text="Discuss on Reddit"
                 />
             )}
             {props.matter.github && (
-                <Link
+                <DiscussLink
                     link={props.matter.github}
                     text="Discuss on Github"
                 />

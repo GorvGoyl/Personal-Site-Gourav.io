@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev              # Start dev server at localhost:3000
 pnpm build            # Build Next.js app
 pnpm start            # Build and start production server
-pnpm lint             # ESLint on .ts/.tsx files
+pnpm lint             # Biome: lint, format and import order check (biome.jsonc)
+pnpm format           # Biome: apply formatting and safe fixes
 pnpm tsc              # TypeScript type checking
 ```
 
@@ -61,6 +62,8 @@ Content goes through: remark-gfm → rehype-slug → rehype-code-titles → rehy
 - Use relative imports (e.g., `../../modules/...`) in scripts since `@/` path aliases are not resolved by `tsx` outside of Next.js.
 
 ## Code Style Requirements
+
+Formatting and linting are Biome (`biome.jsonc`); there is no ESLint or Prettier. Run `pnpm format` before committing.
 
 From `.cursorrules`:
 

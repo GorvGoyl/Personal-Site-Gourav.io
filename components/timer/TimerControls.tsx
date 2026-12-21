@@ -7,12 +7,11 @@ type TimerControlsProps = {
     onReset: () => void;
 };
 
-const btnBase =
-    'px-8 py-3 rounded-xl text-lg font-semibold transition-colors duration-200 active:scale-95';
+const btnBase = 'px-8 py-3 rounded-xl text-lg font-semibold transition-colors duration-200 active:scale-95';
 
 export function TimerControls(props: TimerControlsProps) {
     return (
-        <div className="flex gap-4 justify-center">
+        <div className="flex justify-center gap-4">
             <StartPauseButton
                 isRunning={props.isRunning}
                 isFinished={props.isFinished}
@@ -24,8 +23,7 @@ export function TimerControls(props: TimerControlsProps) {
                 <button
                     type="button"
                     onClick={props.onReset}
-                    className={`${btnBase} bg-slate-200 text-slate-700 hover:bg-slate-300`}
-                >
+                    className={`${btnBase} bg-slate-200 text-slate-700 hover:bg-slate-300`}>
                     Reset
                 </button>
             )}
@@ -45,8 +43,7 @@ function StartPauseButton(props: {
             <button
                 type="button"
                 onClick={props.onPause}
-                className={`${btnBase} bg-amber-500 text-white hover:bg-amber-600`}
-            >
+                className={`${btnBase} bg-amber-500 text-white hover:bg-amber-600`}>
                 Pause
             </button>
         );
@@ -56,8 +53,7 @@ function StartPauseButton(props: {
         <button
             type="button"
             onClick={props.onStart}
-            className={`${btnBase} bg-blue-600 text-white hover:bg-blue-700`}
-        >
+            className={`${btnBase} bg-blue-600 text-white hover:bg-blue-700`}>
             {startLabel(props)}
         </button>
     );

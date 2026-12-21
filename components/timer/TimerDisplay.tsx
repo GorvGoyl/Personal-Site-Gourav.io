@@ -48,13 +48,13 @@ export function TimerDisplay(props: TimerDisplayProps) {
 
     return (
         <div className="flex flex-col items-center select-none">
-            <div className={`font-mono font-bold leading-none tracking-tight ${colorClass} text-[28vw] sm:text-[12rem]`}>
+            <div
+                className={`font-mono leading-none font-bold tracking-tight ${colorClass} text-[28vw] sm:text-[12rem]`}>
                 <button
                     type="button"
                     disabled={!canEdit}
                     onClick={props.onStartEditing}
-                    className={partClass}
-                >
+                    className={partClass}>
                     {displayMinutes}
                 </button>
                 <span>:</span>
@@ -62,14 +62,11 @@ export function TimerDisplay(props: TimerDisplayProps) {
                     type="button"
                     disabled={!canEdit}
                     onClick={props.onStartEditing}
-                    className={partClass}
-                >
+                    className={partClass}>
                     {displaySeconds}
                 </button>
             </div>
-            {canEdit && (
-                <p className="text-slate-400 text-sm mt-1">tap to edit</p>
-            )}
+            {canEdit && <p className="mt-1 text-sm text-slate-400">tap to edit</p>}
         </div>
     );
 }
@@ -101,24 +98,59 @@ function EditMode(props: EditModeProps) {
     return (
         <>
             {/* Backdrop: clicking outside the edit area saves and closes */}
-            <div className="fixed inset-0 z-10" onClick={save} />
-            <div className="relative z-20 flex items-center gap-4 font-mono font-bold text-[28vw] sm:text-[12rem] leading-none text-slate-800">
+            <div
+                className="fixed inset-0 z-10"
+                onClick={save}
+            />
+            <div className="relative z-20 flex items-center gap-4 font-mono text-[28vw] leading-none font-bold text-slate-800 sm:text-[12rem]">
                 <div className="flex flex-col items-center">
-                    <button type="button" onClick={() => setEditMin((v) => Math.min(99, v + 1))} className={stepBtnClass} aria-label="Increase minutes">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            return setEditMin((v) => {
+                                return Math.min(99, v + 1);
+                            });
+                        }}
+                        className={stepBtnClass}
+                        aria-label="Increase minutes">
                         +
                     </button>
-                    <span className="w-[30vw] sm:w-40 text-center">{String(editMin).padStart(2, '0')}</span>
-                    <button type="button" onClick={() => setEditMin((v) => Math.max(0, v - 1))} className={stepBtnClass} aria-label="Decrease minutes">
+                    <span className="w-[30vw] text-center sm:w-40">{String(editMin).padStart(2, '0')}</span>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            return setEditMin((v) => {
+                                return Math.max(0, v - 1);
+                            });
+                        }}
+                        className={stepBtnClass}
+                        aria-label="Decrease minutes">
                         -
                     </button>
                 </div>
                 <span>:</span>
                 <div className="flex flex-col items-center">
-                    <button type="button" onClick={() => setEditSec((v) => Math.min(59, v + 1))} className={stepBtnClass} aria-label="Increase seconds">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            return setEditSec((v) => {
+                                return Math.min(59, v + 1);
+                            });
+                        }}
+                        className={stepBtnClass}
+                        aria-label="Increase seconds">
                         +
                     </button>
-                    <span className="w-[30vw] sm:w-40 text-center">{String(editSec).padStart(2, '0')}</span>
-                    <button type="button" onClick={() => setEditSec((v) => Math.max(0, v - 1))} className={stepBtnClass} aria-label="Decrease seconds">
+                    <span className="w-[30vw] text-center sm:w-40">{String(editSec).padStart(2, '0')}</span>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            return setEditSec((v) => {
+                                return Math.max(0, v - 1);
+                            });
+                        }}
+                        className={stepBtnClass}
+                        aria-label="Decrease seconds">
                         -
                     </button>
                 </div>

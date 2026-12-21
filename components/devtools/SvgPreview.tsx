@@ -75,6 +75,7 @@ export function SvgPreview() {
                             <p className="text-center text-base text-neutral-500">Preview</p>
                             <div
                                 className="flex items-center justify-center rounded-sm p-4"
+                                // biome-ignore lint/security/noDangerouslySetInnerHtml: previews the SVG the visitor pasted, in their own browser
                                 dangerouslySetInnerHTML={{ __html: svgCode }}
                             />
                         </div>

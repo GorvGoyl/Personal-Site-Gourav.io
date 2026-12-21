@@ -21,7 +21,7 @@ export function LLMTokenCounter() {
     const calculateValues = (value: string, type: CounterType) => {
         // Prevent negative numbers
         const sanitizedValue = value.startsWith('-') ? '' : value;
-        const numValue = parseInt(sanitizedValue) || 0;
+        const numValue = parseInt(sanitizedValue, 10) || 0;
 
         switch (type) {
             case 'characters': {
@@ -60,9 +60,9 @@ export function LLMTokenCounter() {
         if (!tokens || !pricePerMillion) {
             return null;
         }
-        const tokenCount = parseInt(tokens);
+        const tokenCount = parseInt(tokens, 10);
         const price = parseFloat(pricePerMillion);
-        if (isNaN(tokenCount) || isNaN(price)) {
+        if (Number.isNaN(tokenCount) || Number.isNaN(price)) {
             return null;
         }
         return ((tokenCount * price) / 1_000_000).toFixed(4);
@@ -160,7 +160,7 @@ export function LLMTokenCounter() {
                                 )}
                             </label>
                             <div className="relative">
-                                <span className="absolute left-3 top-1/2 -translate-y-1/2">$</span>
+                                <span className="absolute top-1/2 left-3 -translate-y-1/2">$</span>
                                 <input
                                     type="number"
                                     id="price"

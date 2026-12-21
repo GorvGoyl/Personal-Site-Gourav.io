@@ -1,8 +1,8 @@
-import fs from 'fs';
+import fs from 'node:fs';
+import path, { join } from 'node:path';
 import matter from 'gray-matter';
 import { h } from 'hastscript';
 import { bundleMDX } from 'mdx-bundler';
-import path, { join } from 'path';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeCodeTitles from 'rehype-code-titles';
 import rehypeMdxImportMedia from 'rehype-mdx-import-media';
@@ -65,7 +65,7 @@ export function getPostBySlug(slug: string, fields: string[], postsDirectory: st
     });
 
     if (!indexFile) {
-        throw new Error('index file not found for slug: ' + slug);
+        throw new Error(`index file not found for slug: ${slug}`);
     }
     // const ogImg =
     //   files.find((file) => file.substr(0, file.lastIndexOf(".")) === "og") || "";

@@ -20,7 +20,7 @@ export default function Header(props: {
     const liveDomain = 'https://gourav.io';
     const date = props.date;
     // const siteURL = isProd ? "https://gourav.io" : local;
-    const currentDomain = typeof window == 'undefined' ? liveDomain : window.location.origin;
+    const currentDomain = typeof window === 'undefined' ? liveDomain : window.location.origin;
     const ogImageURL = `${liveDomain}${ogImgRelativePath}`;
 
     // to get url for both fixed and dynamic([slug]) paths
